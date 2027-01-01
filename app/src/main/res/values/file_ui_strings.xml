@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_card_no_app">No app can open %1$s. The file is saved at %2$s</string>
+    <string name="file_card_missing">File not found: %1$s</string>
+    <string name="file_download">Download</string>
+    <string name="file_saved_download">Saved to Download: %1$s</string>
+    <string name="file_save_failed">Could not save to Download: %1$s</string>
+</resources>

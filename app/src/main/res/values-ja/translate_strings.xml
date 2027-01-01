@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- メッセージ翻訳 -->
+    <string name="action_translate">翻訳</string>
+    <string name="translate_title">翻訳</string>
+    <string name="translate_target_auto">自動</string>
+    <string name="translate_target_zh">簡体字中国語</string>
+    <string name="translate_target_en">English</string>
+    <string name="translate_target_ja">日本語</string>
+    <string name="translate_target_auto_hint">中国語は英語へ、その他の言語は簡体字中国語へ翻訳します</string>
+    <string name="translate_source_label">原文</string>
+    <string name="translate_result_label">訳文</string>
+    <string name="translate_collapse">折りたたむ</string>
+    <string name="translate_expand">全文を表示</string>
+    <string name="translate_loading">翻訳中…</string>
+    <string name="translate_error_empty">翻訳結果がありません</string>
+    <string name="translate_error_no_text">翻訳するテキストがありません</string>
+    <string name="translate_retry">再試行</string>
+    <string name="translate_copy">訳文をコピー</string>
+    <string name="translate_copied">コピーしました</string>
+</resources>

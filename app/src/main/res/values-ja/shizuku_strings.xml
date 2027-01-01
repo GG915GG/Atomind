@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shizuku_status_ready">Shizuku は準備完了です。</string>
+    <string name="shizuku_status_not_installed">Shizuku がインストールされていません。先に Shizuku アプリをインストールしてサービスを起動してください。</string>
+    <string name="shizuku_status_service_not_running">Shizuku はインストールされていますが、サービスが起動していません。先に Shizuku を起動してください。</string>
+    <string name="shizuku_status_permission_required">Shizuku は動作中ですが、Atomind はまだ許可されていません。Shizuku で Atomind を許可してください。</string>
+    <string name="shizuku_status_unavailable">このビルドでは Shizuku 実行を利用できません（Shizuku SDK 未統合またはリフレクション失敗）。</string>
+    <string name="shizuku_tool_hint">Shizuku 対応はオプションです。インストール・起動・許可が済んだ場合のみ、ホストの adb shell コマンドを限定的に実行できます。</string>
+</resources>

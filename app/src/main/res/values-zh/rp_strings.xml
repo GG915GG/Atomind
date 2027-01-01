@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rp_library_title">角色卡与世界书</string>
+    <string name="rp_tab_cards">角色卡</string>
+    <string name="rp_tab_books">世界书</string>
+    <string name="rp_import_card">导入角色卡（.png / .json）</string>
+    <string name="rp_import_book">导入世界书（.json）</string>
+    <string name="rp_new_book">新建世界书</string>
+    <string name="rp_new_book_name_hint">世界书名称</string>
+    <string name="rp_new_book_default_name">新世界书</string>
+    <string name="rp_search_cards_hint">按名称或标签搜索角色卡</string>
+    <string name="rp_start_chat">开始对话</string>
+    <string name="rp_empty_cards">还没有角色卡。导入 SillyTavern 的 PNG 或 JSON 角色卡即可开始。</string>
+    <string name="rp_empty_books">还没有世界书。导入独立 JSON 或新建一个。</string>
+    <string name="rp_entries_empty">还没有词条。添加一个开始吧。</string>
+    <string name="rp_add_entry">添加词条</string>
+    <string name="rp_entry_name_hint">词条名称</string>
+    <string name="rp_entry_keys_hint">关键词，用逗号分隔</string>
+    <string name="rp_entry_content_hint">词条内容</string>
+    <string name="rp_entry_constant">常驻</string>
+    <string name="rp_entry_constant_toggle">常驻</string>
+    <string name="rp_entry_keys_fmt">关键词：%1$s</string>
+    <string name="rp_entries_count_fmt">%1$d 个词条</string>
+    <string name="rp_book_scan_depth_fmt">扫描深度：%1$d 条消息</string>
+    <string name="rp_book_token_budget_fmt">Token 预算：%1$d</string>
+    <string name="rp_card_by_fmt">作者 %1$s</string>
+    <string name="rp_card_worldbook_bound_fmt">世界书：%1$s</string>
+    <string name="rp_card_worldbook_none">未绑定世界书</string>
+    <string name="rp_bind_worldbook">绑定世界书</string>
+    <string name="rp_bind_none">不绑定</string>
+    <string name="rp_no_books_to_bind">暂无世界书，请先导入或新建。</string>
+    <string name="rp_delete_card_title">删除角色卡？</string>
+    <string name="rp_delete_card_body">“%1$s”将从库中移除，此操作不可撤销。</string>
+    <string name="rp_delete_book_title">删除世界书？</string>
+    <string name="rp_delete_book_body">“%1$s”将从库中移除，此操作不可撤销。</string>
+    <string name="rp_delete_entry_title">删除词条？</string>
+    <string name="rp_delete_entry_body">该词条将从世界书中移除。</string>
+    <string name="rp_import_success_card_fmt">已导入角色卡：%1$s</string>
+    <string name="rp_import_success_book_fmt">已导入世界书：%1$s</string>
+    <string name="rp_import_failed_fmt">导入失败：%1$s</string>
+</resources>

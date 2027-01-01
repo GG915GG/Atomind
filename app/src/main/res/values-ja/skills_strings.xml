@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skills_page_title">スキル</string>
+    <string name="skills_import_action">インポート</string>
+    <string name="skills_new_action">新規スキル</string>
+    <string name="skills_section_label">インストール済みスキル</string>
+    <string name="skills_count_fmt">全 %d 件</string>
+    <string name="skills_empty_title">スキルがありません</string>
+    <string name="skills_empty_body">SKILL.md ファイルをインポートするか新規作成して、Atomind に再利用可能な指示を追加できます。</string>
+    <string name="skills_footer_note">有効なスキルのみがモデルのカタログに表示されます。モデルは必要に応じてスキルの完全な指示を読み込むため、無効または未使用のスキルはトークンを消費しません。</string>
+    <string name="skills_delete_confirm_title">スキルを削除</string>
+    <string name="skills_delete_confirm_body_fmt">「%s」を削除しますか？この操作は元に戻せません。</string>
+    <string name="skills_edit_action">スキルを編集</string>
+    <string name="skills_delete_action">スキルを削除</string>
+    <string name="skills_new_dialog_title">新規スキル</string>
+    <string name="skills_edit_dialog_title">スキルを編集</string>
+    <string name="skills_name_label">名前</string>
+    <string name="skills_name_placeholder">例: pdf-tools</string>
+    <string name="skills_description_label">説明</string>
+    <string name="skills_description_placeholder">モデルがこのスキルをいつ使うべきかを一文で</string>
+    <string name="skills_content_label">Markdown 指示</string>
+    <string name="skills_content_placeholder">スキル読み込み後にモデルが従う手順…</string>
+    <string name="skills_import_success_fmt">「%s」をインポートしました</string>
+    <string name="skills_import_failed_fmt">%s をインポートできません：有効な名前または本文が見つかりません</string>
+</resources>

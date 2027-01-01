@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="file_card_no_app">没有可以打开 %1$s 的应用。文件保存在：%2$s</string>
+    <string name="file_card_missing">找不到文件：%1$s</string>
+    <string name="file_download">下载</string>
+    <string name="file_saved_download">已保存到 Download：%1$s</string>
+    <string name="file_save_failed">保存到 Download 失败：%1$s</string>
+</resources>

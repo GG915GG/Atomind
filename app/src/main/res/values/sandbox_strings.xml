@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sandbox_title">Linux sandbox</string>
+    <string name="sandbox_size_fmt">%1$.1f MB</string>
+
+    <string name="sandbox_entry_downloading">Preparing…</string>
+    <string name="sandbox_entry_disabled">Disabled</string>
+    <string name="sandbox_entry_ready_fmt">Ready · %1$s</string>
+    <string name="sandbox_entry_error">Error</string>
+    <string name="sandbox_entry_not_installed">Not installed</string>
+
+    <string name="sandbox_status_section">Current status</string>
+    <string name="sandbox_status_downloading">Preparing the rootfs…</string>
+    <string name="sandbox_status_disabled">Disabled — the model cannot run shell commands or read sandbox files. Installed files are kept.</string>
+    <string name="sandbox_status_ready_fmt">Ready · %1$s used</string>
+    <string name="sandbox_status_error">Last operation failed — see the message below.</string>
+    <string name="sandbox_status_not_installed">Not installed — download or restore it to enable bash, submit and read tools.</string>
+
+    <string name="sandbox_enabled_title">Enable Linux sandbox</string>
+    <string name="sandbox_enabled_hint">Allow the model to run bash / Python 3 commands in a private Linux environment, and to submit or read files from it. Turning this off only hides the tools; nothing is deleted.</string>
+    <string name="sandbox_disabled_banner">The sandbox is disabled. Sandbox tools stay registered but reply that they are unavailable, so the model knows to tell you. Turn the switch back on to use it again.</string>
+
+    <string name="sandbox_restore_section">Restore the environment</string>
+    <string name="sandbox_url_label">Rootfs download URL</string>
+    <string name="sandbox_url_hint">Direct link to linux-rootfs.tar.xz. The default points at the Atomind GitHub Release asset; you can replace it with any mirror.</string>
+    <string name="sandbox_download_button">Download from repository</string>
+    <string name="sandbox_downloading_button">Downloading…</string>
+    <string name="sandbox_restore_asset_button">Restore bundled package</string>
+    <string name="sandbox_restore_asset_hint">Uses the rootfs shipped inside this APK. Works offline and needs no download.</string>
+
+    <string name="sandbox_delete_button">Delete sandbox environment</string>
+    <string name="sandbox_delete_confirm_title">Delete the Linux sandbox?</string>
+    <string name="sandbox_delete_confirm_body">The installed rootfs (about 54 MB) will be removed, including every pip package you installed in it. It will not be re-extracted automatically; you can restore it later from the repository or the bundled package. Chat files in /workspace are kept.</string>
+    <string name="sandbox_footer_note">The rootfs ships with the app and is enabled by default. Deleting it frees about 54 MB and never touches your chats.</string>
+
+    <string name="sandbox_deleted_toast">Sandbox environment deleted</string>
+    <string name="sandbox_restored_toast">Sandbox environment restored</string>
+    <string name="sandbox_error_url_empty">Please enter a download URL first.</string>
+    <string name="sandbox_error_download_failed">Download failed</string>
+    <string name="sandbox_error_restore_failed">Restore failed</string>
+
+    <string name="sandbox_tool_disabled">The Linux sandbox is currently disabled. The user can turn it back on in Settings → Linux sandbox.</string>
+    <string name="sandbox_tool_deleted">The Linux sandbox rootfs has been deleted. The user can download or restore it in Settings → Linux sandbox.</string>
+    <string name="sandbox_tool_step_title">Linux sandbox</string>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 供应商中心入口 -->
+    <string name="providers_asr_tab">ASR 语音识别</string>
+    <string name="providers_asr_tab_hint">语音转文字：DeepSeek / OpenAI / 自定义</string>
+    <string name="providers_search_tab">Search 联网搜索</string>
+    <string name="providers_search_tab_hint">免费必应 或 DeepSeek 官方 Search API</string>
+
+    <!-- ASR 设置 -->
+    <string name="asr_providers_title">ASR 语音识别</string>
+    <string name="asr_status_section">当前状态</string>
+    <string name="asr_status_own_key">已可用 · 已配置独立 ASR Key</string>
+    <string name="asr_status_reused_deepseek">已可用 · 已自动复用 DeepSeek 供应商 Key</string>
+    <string name="asr_status_configured_no_key">已可用 · 自定义接口无需 Key</string>
+    <string name="asr_status_unconfigured">尚未配置 · 语音输入将不可用</string>
+    <string name="asr_status_unconfigured_hint">请在下方填写 ASR Key，或先配置一个 DeepSeek LLM 供应商以自动复用其 Key。</string>
+    <string name="asr_route_section">ASR 路由</string>
+    <string name="asr_route_deepseek">DeepSeek</string>
+    <string name="asr_route_openai">OpenAI</string>
+    <string name="asr_route_custom">自定义</string>
+    <string name="asr_deepseek_section">DeepSeek 语音识别</string>
+    <string name="asr_api_key">ASR API Key（选填）</string>
+    <string name="asr_api_key_hint">留空时自动复用已配置的 DeepSeek 供应商 Key。</string>
+    <string name="asr_deepseek_base_url">接口地址 Base URL（选填）</string>
+    <string name="asr_deepseek_base_url_hint">留空自动复用 DeepSeek 供应商地址，或使用 https://api.deepseek.com。</string>
+    <string name="asr_openai_section">OpenAI 兼容语音识别</string>
+    <string name="asr_openai_key_hint">OpenAI 路线必填。调用 POST /audio/transcriptions（multipart file + model）。</string>
+    <string name="asr_openai_base_url">接口地址 Base URL（选填）</string>
+    <string name="asr_openai_base_url_hint">留空默认 https://api.openai.com/v1。</string>
+    <string name="asr_custom_section">自定义 ASR 接口</string>
+    <string name="asr_custom_base_url">接口地址 Base URL</string>
+    <string name="asr_custom_base_url_hint">例如 http://192.168.1.10:8000/v1，将调用 POST {base}/audio/transcriptions。</string>
+    <string name="asr_custom_key_hint">本地服务可留空；填写后会作为 Bearer Token 发送。</string>
+    <string name="asr_model_label">模型 Model</string>
+    <string name="asr_model_hint">作为 multipart 的 model 字段发送（默认 whisper-1）。</string>
+    <string name="asr_not_configured_toast">语音输入尚未配置：请前往 设置 → 供应商 → ASR 语音识别</string>
+
+    <!-- Search 设置 -->
+    <string name="search_providers_title">Search 联网搜索</string>
+    <string name="search_guide_section">新手引导</string>
+    <string name="search_guide_title">不想申请 Key？直接选「免费必应搜索」</string>
+    <string name="search_guide_body">免费必应搜索无需 API Key，开箱即用。如果你想使用 DeepSeek 官方 Search API，可点击下方按钮前往 DeepSeek 开放平台申请 API Key，再粘贴到下面的输入框。</string>
+    <string name="search_guide_open_deepseek">前往 DeepSeek 开放平台申请 API Key</string>
+    <string name="search_guide_free_hint">小提示：在下方选择「免费必应」即可立刻开始搜索。</string>
+    <string name="search_route_section">搜索路由</string>
+    <string name="search_route_bing">免费必应</string>
+    <string name="search_route_deepseek">DeepSeek 官方</string>
+    <string name="search_route_bing_hint">免 API Key 的必应搜索结果页，返回标题、链接和摘要。</string>
+    <string name="search_route_deepseek_hint">DeepSeek 官方 Search API，可返回网页正文内容。</string>
+    <string name="search_deepseek_section">DeepSeek 搜索</string>
+    <string name="search_api_key">Search API Key（选填）</string>
+    <string name="search_api_key_hint">留空时自动复用已配置的 DeepSeek 供应商 Key。</string>
+    <string name="search_base_url">接口地址 Base URL</string>
+    <string name="search_base_url_hint">默认 https://api.deepseek.com；留空回退到 DeepSeek 供应商地址。</string>
+    <string name="search_count_section">每次返回条数</string>
+    <string name="search_count_label">条数</string>
+    <string name="search_test_section">连接测试</string>
+    <string name="search_test_button">测试搜索</string>
+    <string name="search_test_testing">测试中…</string>
+    <string name="search_test_ok_fmt">搜索可用：返回 %1$d 条结果</string>
+    <string name="search_test_failed_fmt">搜索失败：%1$s</string>
+    <string name="search_test_no_key">DeepSeek 路线还没有可用 Key，请在下方填写或先配置 DeepSeek LLM 供应商。</string>
+</resources>

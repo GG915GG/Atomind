@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sandbox_title">Linux 沙盒</string>
+    <string name="sandbox_size_fmt">%1$.1f MB</string>
+
+    <string name="sandbox_entry_downloading">准备中…</string>
+    <string name="sandbox_entry_disabled">已禁用</string>
+    <string name="sandbox_entry_ready_fmt">已就绪 · %1$s</string>
+    <string name="sandbox_entry_error">出错</string>
+    <string name="sandbox_entry_not_installed">未安装</string>
+
+    <string name="sandbox_status_section">当前状态</string>
+    <string name="sandbox_status_downloading">正在准备 rootfs…</string>
+    <string name="sandbox_status_disabled">已禁用 —— 模型无法执行命令或读取沙盒文件，已安装的文件仍保留在设备上。</string>
+    <string name="sandbox_status_ready_fmt">已就绪 · 已占用 %1$s</string>
+    <string name="sandbox_status_error">上次操作失败 —— 见下方错误信息。</string>
+    <string name="sandbox_status_not_installed">未安装 —— 下载或恢复后才能使用 bash、submit 和文件读取工具。</string>
+
+    <string name="sandbox_enabled_title">启用 Linux 沙盒</string>
+    <string name="sandbox_enabled_hint">允许模型在私有 Linux 环境里执行 bash / Python 3 命令，并提交或读取其中的文件。关闭只是屏蔽工具，不会删除任何文件。</string>
+    <string name="sandbox_disabled_banner">沙盒已禁用。沙盒工具仍在 tools 列表里（保持上下文前缀稳定），但调用时会回复「不可用」，模型会据此告知你。重新打开开关即可恢复使用。</string>
+
+    <string name="sandbox_restore_section">恢复沙盒环境</string>
+    <string name="sandbox_url_label">Rootfs 下载地址</string>
+    <string name="sandbox_url_hint">linux-rootfs.tar.xz 的直接下载链接。默认指向 Atomind 的 GitHub Release 资产，可替换为任意镜像地址。</string>
+    <string name="sandbox_download_button">从仓库下载恢复</string>
+    <string name="sandbox_downloading_button">下载中…</string>
+    <string name="sandbox_restore_asset_button">从内置包恢复</string>
+    <string name="sandbox_restore_asset_hint">使用 APK 内自带的 rootfs，离线可用，无需下载。</string>
+
+    <string name="sandbox_delete_button">删除沙盒环境</string>
+    <string name="sandbox_delete_confirm_title">删除 Linux 沙盒？</string>
+    <string name="sandbox_delete_confirm_body">将删除已安装的 rootfs（约 54 MB），其中 pip 安装的所有 Python 包也会一起删除。删除后不会自动重新解压，之后可从仓库或内置包恢复。各对话 /workspace 中的文件会保留。</string>
+    <string name="sandbox_footer_note">rootfs 随 APK 自带、默认启用。删除可释放约 54 MB 空间，不影响聊天记录。</string>
+
+    <string name="sandbox_deleted_toast">沙盒环境已删除</string>
+    <string name="sandbox_restored_toast">沙盒环境已恢复</string>
+    <string name="sandbox_error_url_empty">请先填写下载地址。</string>
+    <string name="sandbox_error_download_failed">下载失败</string>
+    <string name="sandbox_error_restore_failed">恢复失败</string>
+
+    <string name="sandbox_tool_disabled">Linux 沙盒当前已禁用，用户可在 设置 → Linux 沙盒 中重新启用。</string>
+    <string name="sandbox_tool_deleted">Linux 沙盒环境已删除，用户可在 设置 → Linux 沙盒 中从仓库或内置包恢复。</string>
+    <string name="sandbox_tool_step_title">Linux 沙盒</string>
+</resources>

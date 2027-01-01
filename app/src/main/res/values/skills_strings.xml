@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skills_page_title">Skills</string>
+    <string name="skills_import_action">Import</string>
+    <string name="skills_new_action">New skill</string>
+    <string name="skills_section_label">Installed skills</string>
+    <string name="skills_count_fmt">%d total</string>
+    <string name="skills_empty_title">No skills yet</string>
+    <string name="skills_empty_body">Import a SKILL.md file or create a skill to give Atomind reusable, on-demand instructions.</string>
+    <string name="skills_footer_note">Only enabled skills appear in the model\'s catalog. The model loads a skill\'s full instructions on demand, so disabled or unused skills cost no tokens.</string>
+    <string name="skills_delete_confirm_title">Delete skill</string>
+    <string name="skills_delete_confirm_body_fmt">Delete “%s”? This cannot be undone.</string>
+    <string name="skills_edit_action">Edit skill</string>
+    <string name="skills_delete_action">Delete skill</string>
+    <string name="skills_new_dialog_title">New skill</string>
+    <string name="skills_edit_dialog_title">Edit skill</string>
+    <string name="skills_name_label">Name</string>
+    <string name="skills_name_placeholder">e.g. pdf-tools</string>
+    <string name="skills_description_label">Description</string>
+    <string name="skills_description_placeholder">One sentence on when the model should use this skill</string>
+    <string name="skills_content_label">Markdown instructions</string>
+    <string name="skills_content_placeholder">Step-by-step instructions the model follows after loading this skill…</string>
+    <string name="skills_import_success_fmt">Imported “%s”</string>
+    <string name="skills_import_failed_fmt">Could not import %s: no valid name or body found</string>
+</resources>

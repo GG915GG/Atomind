@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rp_library_title">Role-play Library</string>
+    <string name="rp_tab_cards">Character Cards</string>
+    <string name="rp_tab_books">World Books</string>
+    <string name="rp_import_card">Import Card (.png / .json)</string>
+    <string name="rp_import_book">Import World Book (.json)</string>
+    <string name="rp_new_book">New World Book</string>
+    <string name="rp_new_book_name_hint">World book name</string>
+    <string name="rp_new_book_default_name">New World Book</string>
+    <string name="rp_search_cards_hint">Search cards by name or tag</string>
+    <string name="rp_start_chat">Start Chat</string>
+    <string name="rp_empty_cards">No character cards yet. Import a SillyTavern PNG or JSON card to begin.</string>
+    <string name="rp_empty_books">No world books yet. Import a standalone JSON or create one.</string>
+    <string name="rp_entries_empty">No lore entries yet. Add one to get started.</string>
+    <string name="rp_add_entry">Add Entry</string>
+    <string name="rp_entry_name_hint">Entry name</string>
+    <string name="rp_entry_keys_hint">Keywords, separated by commas</string>
+    <string name="rp_entry_content_hint">Lore content</string>
+    <string name="rp_entry_constant">Always on</string>
+    <string name="rp_entry_constant_toggle">Always on</string>
+    <string name="rp_entry_keys_fmt">Keys: %1$s</string>
+    <string name="rp_entries_count_fmt">%1$d entries</string>
+    <string name="rp_book_scan_depth_fmt">Scan depth: %1$d messages</string>
+    <string name="rp_book_token_budget_fmt">Token budget: %1$d</string>
+    <string name="rp_card_by_fmt">by %1$s</string>
+    <string name="rp_card_worldbook_bound_fmt">World book: %1$s</string>
+    <string name="rp_card_worldbook_none">No world book bound</string>
+    <string name="rp_bind_worldbook">Bind World Book</string>
+    <string name="rp_bind_none">None</string>
+    <string name="rp_no_books_to_bind">No world books available. Import or create one first.</string>
+    <string name="rp_delete_card_title">Delete character card?</string>
+    <string name="rp_delete_card_body">“%1$s” will be removed from your library. This cannot be undone.</string>
+    <string name="rp_delete_book_title">Delete world book?</string>
+    <string name="rp_delete_book_body">“%1$s” will be removed from your library. This cannot be undone.</string>
+    <string name="rp_delete_entry_title">Delete entry?</string>
+    <string name="rp_delete_entry_body">This lore entry will be removed from the world book.</string>
+    <string name="rp_import_success_card_fmt">Imported card: %1$s</string>
+    <string name="rp_import_success_book_fmt">Imported world book: %1$s</string>
+    <string name="rp_import_failed_fmt">Import failed: %1$s</string>
+</resources>

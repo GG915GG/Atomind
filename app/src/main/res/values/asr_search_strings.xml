@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Providers hub entries -->
+    <string name="providers_asr_tab">ASR voice input</string>
+    <string name="providers_asr_tab_hint">Speech to text: DeepSeek / OpenAI / custom</string>
+    <string name="providers_search_tab">Web search</string>
+    <string name="providers_search_tab_hint">Free Bing or DeepSeek official Search API</string>
+
+    <!-- ASR settings -->
+    <string name="asr_providers_title">ASR voice input</string>
+    <string name="asr_status_section">Status</string>
+    <string name="asr_status_own_key">Ready · dedicated ASR key configured</string>
+    <string name="asr_status_reused_deepseek">Ready · reusing the DeepSeek LLM provider key</string>
+    <string name="asr_status_configured_no_key">Ready · custom endpoint, no key required</string>
+    <string name="asr_status_unconfigured">Not configured · voice input is unavailable</string>
+    <string name="asr_status_unconfigured_hint">Add an ASR key below, or configure a DeepSeek LLM provider so its key can be reused.</string>
+    <string name="asr_route_section">ASR route</string>
+    <string name="asr_route_deepseek">DeepSeek</string>
+    <string name="asr_route_openai">OpenAI</string>
+    <string name="asr_route_custom">Custom</string>
+    <string name="asr_deepseek_section">DeepSeek ASR</string>
+    <string name="asr_api_key">ASR API Key (optional)</string>
+    <string name="asr_api_key_hint">Leave empty to reuse the configured DeepSeek LLM provider key automatically.</string>
+    <string name="asr_deepseek_base_url">Base URL (optional)</string>
+    <string name="asr_deepseek_base_url_hint">Empty reuses the DeepSeek provider URL, or https://api.deepseek.com.</string>
+    <string name="asr_openai_section">OpenAI-compatible ASR</string>
+    <string name="asr_openai_key_hint">Required for OpenAI. Endpoint: POST /audio/transcriptions (multipart file + model).</string>
+    <string name="asr_openai_base_url">Base URL (optional)</string>
+    <string name="asr_openai_base_url_hint">Empty defaults to https://api.openai.com/v1.</string>
+    <string name="asr_custom_section">Custom ASR endpoint</string>
+    <string name="asr_custom_base_url">Base URL</string>
+    <string name="asr_custom_base_url_hint">e.g. http://192.168.1.10:8000/v1 — calls POST {base}/audio/transcriptions.</string>
+    <string name="asr_custom_key_hint">Optional for local servers; sent as a Bearer token when present.</string>
+    <string name="asr_model_label">Model</string>
+    <string name="asr_model_hint">Sent as the multipart model field (default whisper-1).</string>
+    <string name="asr_not_configured_toast">Voice input needs ASR settings: open Settings → Providers → ASR voice input</string>
+
+    <!-- Search settings -->
+    <string name="search_providers_title">Web search</string>
+    <string name="search_guide_section">Getting started</string>
+    <string name="search_guide_title">No key? Use free Bing search</string>
+    <string name="search_guide_body">Free Bing search needs no API key and works out of the box. If you prefer the official DeepSeek Search API, open the DeepSeek platform to create a key, then paste it below.</string>
+    <string name="search_guide_open_deepseek">Get a DeepSeek API Key</string>
+    <string name="search_guide_free_hint">Tip: tap “Free Bing” below and start searching immediately.</string>
+    <string name="search_route_section">Search route</string>
+    <string name="search_route_bing">Free Bing</string>
+    <string name="search_route_deepseek">DeepSeek official</string>
+    <string name="search_route_bing_hint">Key-free Bing results page. Returns title, URL and snippet only.</string>
+    <string name="search_route_deepseek_hint">DeepSeek official Search API. Can return page content.</string>
+    <string name="search_deepseek_section">DeepSeek Search</string>
+    <string name="search_api_key">Search API Key (optional)</string>
+    <string name="search_api_key_hint">Leave empty to reuse the configured DeepSeek LLM provider key automatically.</string>
+    <string name="search_base_url">Base URL</string>
+    <string name="search_base_url_hint">Default https://api.deepseek.com. Empty falls back to the DeepSeek provider.</string>
+    <string name="search_count_section">Results per query</string>
+    <string name="search_count_label">Count</string>
+    <string name="search_test_section">Connection test</string>
+    <string name="search_test_button">Test search</string>
+    <string name="search_test_testing">Testing…</string>
+    <string name="search_test_ok_fmt">Search works: %1$d results</string>
+    <string name="search_test_failed_fmt">Search failed: %1$s</string>
+    <string name="search_test_no_key">DeepSeek route has no key yet. Add one below or configure a DeepSeek LLM provider.</string>
+</resources>

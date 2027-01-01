@@ -1,0 +1,39 @@
+# Build outputs & caches
+build/
+app/build/
+.gradle/
+.kotlin/
+*.log
+*.apk
+*.aab
+
+# Local & IDE config
+local.properties
+keystore.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing keys (NEVER commit!)
+*.jks
+*.keystore
+
+# Personal backups, settings, debug dumps & archives
+atomind-settings.json
+olddata.tar
+*.tar
+sample-export.zip
+.backup-*/
+docs/
+tools/
+Desktop/data/
+Desktop/*.log
+latex-conv.json
+math-conv.json
+sample-conv.json
+sample-import.json
+Prism Chat.cmd
+Desktop/
+
+# Large binary rootfs (uploaded via GitHub Release asset)
+app/src/main/assets/linux-rootfs.tar.xz

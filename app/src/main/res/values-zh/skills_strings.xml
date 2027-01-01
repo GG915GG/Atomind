@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="skills_page_title">技能</string>
+    <string name="skills_import_action">导入</string>
+    <string name="skills_new_action">新建技能</string>
+    <string name="skills_section_label">已安装技能</string>
+    <string name="skills_count_fmt">共 %d 个</string>
+    <string name="skills_empty_title">还没有技能</string>
+    <string name="skills_empty_body">导入 SKILL.md 文件或新建技能，为 Atomind 提供可复用的按需指令。</string>
+    <string name="skills_footer_note">只有已启用的技能才会出现在模型目录中。模型按需加载技能完整指令，因此禁用或未使用的技能不消耗 token。</string>
+    <string name="skills_delete_confirm_title">删除技能</string>
+    <string name="skills_delete_confirm_body_fmt">确定删除「%s」吗？此操作无法撤销。</string>
+    <string name="skills_edit_action">编辑技能</string>
+    <string name="skills_delete_action">删除技能</string>
+    <string name="skills_new_dialog_title">新建技能</string>
+    <string name="skills_edit_dialog_title">编辑技能</string>
+    <string name="skills_name_label">名称</string>
+    <string name="skills_name_placeholder">例如 pdf-tools</string>
+    <string name="skills_description_label">描述</string>
+    <string name="skills_description_placeholder">用一句话说明模型何时应使用该技能</string>
+    <string name="skills_content_label">Markdown 指令</string>
+    <string name="skills_content_placeholder">模型加载该技能后要遵循的分步指令…</string>
+    <string name="skills_import_success_fmt">已导入「%s」</string>
+    <string name="skills_import_failed_fmt">无法导入 %s：未找到有效的名称或正文</string>
+</resources>

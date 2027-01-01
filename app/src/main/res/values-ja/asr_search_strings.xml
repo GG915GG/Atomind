@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- プロバイダー画面の入口 -->
+    <string name="providers_asr_tab">ASR 音声認識</string>
+    <string name="providers_asr_tab_hint">音声からテキスト：DeepSeek / OpenAI / カスタム</string>
+    <string name="providers_search_tab">Search ウェブ検索</string>
+    <string name="providers_search_tab_hint">無料 Bing または DeepSeek 公式 Search API</string>
+
+    <!-- ASR 設定 -->
+    <string name="asr_providers_title">ASR 音声認識</string>
+    <string name="asr_status_section">現在の状態</string>
+    <string name="asr_status_own_key">利用可能 · 専用の ASR キーが設定されています</string>
+    <string name="asr_status_reused_deepseek">利用可能 · DeepSeek プロバイダーのキーを自動で再利用中</string>
+    <string name="asr_status_configured_no_key">利用可能 · カスタム接続のためキー不要</string>
+    <string name="asr_status_unconfigured">未設定 · 音声入力は利用できません</string>
+    <string name="asr_status_unconfigured_hint">下で ASR キーを入力するか、DeepSeek LLM プロバイダーを設定してキーを再利用してください。</string>
+    <string name="asr_route_section">ASR ルート</string>
+    <string name="asr_route_deepseek">DeepSeek</string>
+    <string name="asr_route_openai">OpenAI</string>
+    <string name="asr_route_custom">カスタム</string>
+    <string name="asr_deepseek_section">DeepSeek 音声認識</string>
+    <string name="asr_api_key">ASR API キー（任意）</string>
+    <string name="asr_api_key_hint">空欄のままにすると、設定済みの DeepSeek プロバイダーのキーを自動で再利用します。</string>
+    <string name="asr_deepseek_base_url">ベース URL（任意）</string>
+    <string name="asr_deepseek_base_url_hint">空欄なら DeepSeek プロバイダーの URL、なければ https://api.deepseek.com を使用します。</string>
+    <string name="asr_openai_section">OpenAI 互換の音声認識</string>
+    <string name="asr_openai_key_hint">OpenAI では必須。POST /audio/transcriptions（multipart file + model）を呼び出します。</string>
+    <string name="asr_openai_base_url">ベース URL（任意）</string>
+    <string name="asr_openai_base_url_hint">空欄なら https://api.openai.com/v1。</string>
+    <string name="asr_custom_section">カスタム ASR 接続</string>
+    <string name="asr_custom_base_url">ベース URL</string>
+    <string name="asr_custom_base_url_hint">例：http://192.168.1.10:8000/v1 — POST {base}/audio/transcriptions を呼び出します。</string>
+    <string name="asr_custom_key_hint">ローカルサーバーでは空欄可。入力した場合は Bearer トークンとして送信されます。</string>
+    <string name="asr_model_label">モデル</string>
+    <string name="asr_model_hint">multipart の model フィールドとして送信されます（既定 whisper-1）。</string>
+    <string name="asr_not_configured_toast">音声入力が未設定です：設定 → プロバイダー → ASR 音声認識 へ</string>
+
+    <!-- 検索設定 -->
+    <string name="search_providers_title">Search ウェブ検索</string>
+    <string name="search_guide_section">はじめての方へ</string>
+    <string name="search_guide_title">キー不要？「無料 Bing 検索」を使う</string>
+    <string name="search_guide_body">無料 Bing 検索は API キー不要ですぐ使えます。DeepSeek 公式 Search API を使いたい場合は、下のボタンから DeepSeek プラットフォームを開いてキーを作成し、下の欄に貼り付けてください。</string>
+    <string name="search_guide_open_deepseek">DeepSeek プラットフォームで API キーを取得</string>
+    <string name="search_guide_free_hint">ヒント：下で「無料 Bing」を選べばすぐに検索できます。</string>
+    <string name="search_route_section">検索ルート</string>
+    <string name="search_route_bing">無料 Bing</string>
+    <string name="search_route_deepseek">DeepSeek 公式</string>
+    <string name="search_route_bing_hint">API キー不要の Bing 結果ページ。タイトル・URL・抜粋のみ返します。</string>
+    <string name="search_route_deepseek_hint">DeepSeek 公式 Search API。ページ本文も取得できます。</string>
+    <string name="search_deepseek_section">DeepSeek 検索</string>
+    <string name="search_api_key">Search API キー（任意）</string>
+    <string name="search_api_key_hint">空欄のままにすると、設定済みの DeepSeek プロバイダーのキーを自動で再利用します。</string>
+    <string name="search_base_url">ベース URL</string>
+    <string name="search_base_url_hint">既定は https://api.deepseek.com。空欄なら DeepSeek プロバイダーにフォールバックします。</string>
+    <string name="search_count_section">1 回あたりの件数</string>
+    <string name="search_count_label">件数</string>
+    <string name="search_test_section">接続テスト</string>
+    <string name="search_test_button">検索をテスト</string>
+    <string name="search_test_testing">テスト中…</string>
+    <string name="search_test_ok_fmt">検索可能：%1$d 件取得</string>
+    <string name="search_test_failed_fmt">検索に失敗：%1$s</string>
+    <string name="search_test_no_key">DeepSeek ルートのキーが未設定です。下で入力するか、DeepSeek LLM プロバイダーを設定してください。</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sandbox_title">Linux サンドボックス</string>
+    <string name="sandbox_size_fmt">%1$.1f MB</string>
+
+    <string name="sandbox_entry_downloading">準備中…</string>
+    <string name="sandbox_entry_disabled">無効</string>
+    <string name="sandbox_entry_ready_fmt">準備完了 · %1$s</string>
+    <string name="sandbox_entry_error">エラー</string>
+    <string name="sandbox_entry_not_installed">未インストール</string>
+
+    <string name="sandbox_status_section">現在の状態</string>
+    <string name="sandbox_status_downloading">rootfs を準備中…</string>
+    <string name="sandbox_status_disabled">無効 — モデルはシェルコマンドの実行やサンドボックス内ファイルの読み取りができません。インストール済みのファイルは保持されます。</string>
+    <string name="sandbox_status_ready_fmt">準備完了 · %1$s 使用中</string>
+    <string name="sandbox_status_error">前回の操作に失敗しました — 下のメッセージを確認してください。</string>
+    <string name="sandbox_status_not_installed">未インストール — ダウンロードまたは復元すると bash・submit・読み取りツールが使えます。</string>
+
+    <string name="sandbox_enabled_title">Linux サンドボックスを有効にする</string>
+    <string name="sandbox_enabled_hint">モデルがプライベートな Linux 環境で bash / Python 3 コマンドを実行し、ファイルを送信・読み取りすることを許可します。オフにしてもファイルは削除されず、ツールが使えなくなるだけです。</string>
+    <string name="sandbox_disabled_banner">サンドボックスは無効です。サンドボックスツールは tools 配列に残ります（コンテキストのプレフィックスを安定させるため）が、呼び出すと「利用不可」と返し、モデルがそれを伝えます。スイッチを入れ直せば再び使えます。</string>
+
+    <string name="sandbox_restore_section">環境の復元</string>
+    <string name="sandbox_url_label">rootfs ダウンロード URL</string>
+    <string name="sandbox_url_hint">linux-rootfs.tar.xz への直接リンク。既定では Atomind の GitHub Release アセットを指します。任意のミラーに変更できます。</string>
+    <string name="sandbox_download_button">リポジトリからダウンロードして復元</string>
+    <string name="sandbox_downloading_button">ダウンロード中…</string>
+    <string name="sandbox_restore_asset_button">内蔵パッケージから復元</string>
+    <string name="sandbox_restore_asset_hint">この APK に同梱された rootfs を使用します。オフラインで動作し、ダウンロード不要です。</string>
+
+    <string name="sandbox_delete_button">サンドボックス環境を削除</string>
+    <string name="sandbox_delete_confirm_title">Linux サンドボックスを削除しますか？</string>
+    <string name="sandbox_delete_confirm_body">インストール済みの rootfs（約 54 MB）を削除します。pip でインストールしたパッケージもすべて削除されます。削除後に自動で再展開されることはありません。後からリポジトリまたは内蔵パッケージから復元できます。/workspace のチャットファイルは保持されます。</string>
+    <string name="sandbox_footer_note">rootfs は APK に同梱され、既定で有効です。削除すると約 54 MB の空き容量が得られ、チャット履歴には影響しません。</string>
+
+    <string name="sandbox_deleted_toast">サンドボックス環境を削除しました</string>
+    <string name="sandbox_restored_toast">サンドボックス環境を復元しました</string>
+    <string name="sandbox_error_url_empty">先にダウンロード URL を入力してください。</string>
+    <string name="sandbox_error_download_failed">ダウンロードに失敗しました</string>
+    <string name="sandbox_error_restore_failed">復元に失敗しました</string>
+
+    <string name="sandbox_tool_disabled">Linux サンドボックスは現在無効です。ユーザーは 設定 → Linux サンドボックス で再度有効にできます。</string>
+    <string name="sandbox_tool_deleted">Linux サンドボックスの rootfs は削除されました。ユーザーは 設定 → Linux サンドボックス からダウンロードまたは復元できます。</string>
+    <string name="sandbox_tool_step_title">Linux サンドボックス</string>
+</resources>

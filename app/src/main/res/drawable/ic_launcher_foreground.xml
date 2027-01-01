@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft terracotta warmth halo behind the central nucleus -->
+    <path android:pathData="M36.00,54.00 A18,18 0 1,0 72.00,54.00 A18,18 0 1,0 36.00,54.00 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54.00"
+                android:centerY="54.00"
+                android:gradientRadius="18.00">
+                <item android:offset="0" android:color="#2BD97757" />
+                <item android:offset="0.55" android:color="#0FD97757" />
+                <item android:offset="1" android:color="#00D97757" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Back orbit (+42 deg), matching ThinkingAtom.kt WARM ink -->
+    <group android:pivotX="54.00" android:pivotY="54.00" android:rotation="42">
+        <path
+            android:pathData="M28.40,54.00 A25.60,11.35 0 1,0 79.60,54.00 A25.60,11.35 0 1,0 28.40,54.00 Z"
+            android:strokeColor="#CC141413"
+            android:strokeWidth="3.05"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+
+    <!-- Front mirrored orbit (-42 deg), matching ThinkingAtom.kt WARM ink -->
+    <group android:pivotX="54.00" android:pivotY="54.00" android:rotation="-42">
+        <path
+            android:pathData="M28.40,54.00 A25.60,11.35 0 1,0 79.60,54.00 A25.60,11.35 0 1,0 28.40,54.00 Z"
+            android:strokeColor="#E8141413"
+            android:strokeWidth="3.05"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+
+    <!-- Electron 1: exact bottom-left apogee (-42 deg orbit, 180 deg) with crisp cream separation ring -->
+    <path android:pathData="M29.88,71.13 A5.1,5.1 0 1,0 40.08,71.13 A5.1,5.1 0 1,0 29.88,71.13 Z" android:fillColor="#FFFAF9F5" />
+    <path android:pathData="M31.68,71.13 A3.3,3.3 0 1,0 38.28,71.13 A3.3,3.3 0 1,0 31.68,71.13 Z" android:fillColor="#FF141413" />
+
+    <!-- Electron 2: exact top-right apogee (-42 deg orbit, 0 deg) with crisp cream separation ring -->
+    <path android:pathData="M67.92,36.87 A5.1,5.1 0 1,0 78.12,36.87 A5.1,5.1 0 1,0 67.92,36.87 Z" android:fillColor="#FFFAF9F5" />
+    <path android:pathData="M69.72,36.87 A3.3,3.3 0 1,0 76.32,36.87 A3.3,3.3 0 1,0 69.72,36.87 Z" android:fillColor="#FF141413" />
+
+    <!-- Central terracotta nucleus (#D97757) with cream cutout and subtle specular speck -->
+    <path android:pathData="M48.20,54.00 A5.8,5.8 0 1,0 59.80,54.00 A5.8,5.8 0 1,0 48.20,54.00 Z" android:fillColor="#FFFAF9F5" />
+    <path android:pathData="M49.70,54.00 A4.3,4.3 0 1,0 58.30,54.00 A4.3,4.3 0 1,0 49.70,54.00 Z" android:fillColor="#FFD97757" />
+    <path android:pathData="M51.40,52.85 A1.45,1.45 0 1,0 54.30,52.85 A1.45,1.45 0 1,0 51.40,52.85 Z" android:fillColor="#4DFFFFFF" />
+</vector>

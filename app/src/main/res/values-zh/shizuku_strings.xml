@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shizuku_status_ready">Shizuku 已就绪。</string>
+    <string name="shizuku_status_not_installed">未安装 Shizuku。请先安装 Shizuku 应用并启动其服务。</string>
+    <string name="shizuku_status_service_not_running">已安装 Shizuku，但服务未启动。请先启动 Shizuku。</string>
+    <string name="shizuku_status_permission_required">Shizuku 正在运行，但 Atomind 尚未获得授权。请在 Shizuku 中授权 Atomind。</string>
+    <string name="shizuku_status_unavailable">当前版本暂不支持 Shizuku 执行（未集成 Shizuku SDK 或反射调用失败）。</string>
+    <string name="shizuku_tool_hint">Shizuku 为可选增强：仅在已安装、启动并授权后，才象征性支持执行宿主机 adb shell 命令。</string>
+</resources>
