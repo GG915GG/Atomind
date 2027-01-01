@@ -38,6 +38,7 @@ sealed interface Screen {    data object Chat : Screen
     data object Language : Screen
     data object About : Screen
     data object Sandbox : Screen
+    data object Modules : Screen
     data object Translate : Screen
     data object RpLibrary : Screen
 }

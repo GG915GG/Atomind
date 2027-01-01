@@ -80,13 +80,15 @@ import com.atomind.chat.ui.theme.ThemeMode
 import com.atomind.chat.vm.AppViewModel
 import com.atomind.chat.vm.Screen
 import kotlinx.coroutines.delay
+import rikka.shizuku.Shizuku
+import android.content.pm.PackageManager
 
 private fun screenDepth(screen: Screen): Int = when (screen) {
     Screen.Onboarding -> 0
     Screen.Chat -> 1
         Screen.Settings, Screen.About -> 2
         Screen.Providers, Screen.SystemPrompts, Screen.ChatSettings, Screen.Memory, Screen.Skills, Screen.Appearance, Screen.Language,
-        Screen.Sandbox, Screen.Translate, Screen.RpLibrary, is Screen.Profile -> 3
+        Screen.Sandbox, Screen.Modules, Screen.Translate, Screen.RpLibrary, is Screen.Profile -> 3
     Screen.LlmProviders, Screen.TtsProviders, Screen.AsrProviders, Screen.SearchProviders -> 4
     is Screen.ProviderEdit -> 5
 }
@@ -95,6 +97,12 @@ class MainActivity : AppCompatActivity() {
 
     private val viewModel: AppViewModel by lazy {
         ViewModelProvider(this)[AppViewModel::class.java]
+    }
+    private val shizukuPermissionListener = Shizuku.OnRequestPermissionResultListener { requestCode, grantResult ->
+        if (requestCode == com.atomind.chat.data.sandbox.ShizukuShell.DEFAULT_REQUEST_CODE) {
+            val granted = grantResult == PackageManager.PERMISSION_GRANTED
+            viewModel.toast(if (granted) "Shizuku 授权成功，宿主机 Shell 已就绪" else "Shizuku 授权被拒绝")
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -129,6 +137,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
         setContent { AtomindRoot(viewModel) }
+        runCatching { Shizuku.addRequestPermissionResultListener(shizukuPermissionListener) }
+    }
+
+    override fun onDestroy() {
+        runCatching { Shizuku.removeRequestPermissionResultListener(shizukuPermissionListener) }
+        super.onDestroy()
     }
 }
 
@@ -216,6 +230,7 @@ private fun AtomindRoot(vm: AppViewModel) {
                                     onImportMarkdown = { raw, name -> vm.importSkillMarkdown(raw, name) }
                                 )
                                 Screen.Sandbox -> SandboxScreen(vm, state)
+                                Screen.Modules -> com.atomind.chat.ui.settings.ModulesScreen(vm, state)
                                 Screen.Translate -> {
                                     val scope = androidx.compose.runtime.rememberCoroutineScope()
                                     val provider = state.conversationProvider ?: state.settings.providers.firstOrNull()

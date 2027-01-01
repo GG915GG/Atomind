@@ -90,9 +90,7 @@ fun SettingsScreen(vm: AppViewModel, state: AppUiState) {
         SearchItem(stringResource(R.string.settings_appearance), stringResource(designStyleLabelRes(designStyle)), "theme dark light style aurora warm 主题 外观 深色 浅色 极光 暖纸") { vm.navigate(Screen.Appearance) },
         SearchItem(stringResource(R.string.settings_auto_compact), stringResource(R.string.settings_auto_compact_hint), "compact context token 压缩 上下文") { vm.navigate(Screen.ChatSettings) },
         SearchItem(stringResource(R.string.settings_chat), stringResource(R.string.settings_chat_subtitle), "chat reasoning time math markdown 对话 聊天 思考 公式") { vm.navigate(Screen.ChatSettings) },
-        SearchItem(stringResource(R.string.settings_memory_title), if (settings.agentMemoryEnabled) stringResource(R.string.settings_memory_entry_on_fmt, state.memories.size) else stringResource(R.string.settings_memory_entry_off), "memory long term 记忆 长期") { vm.navigate(Screen.Memory) },
-        SearchItem(stringResource(R.string.skills_page_title), "${state.skills.count { it.enabled }} / ${state.skills.size}", "skill agent markdown 技能 插件") { vm.navigate(Screen.Skills) },
-        SearchItem(stringResource(R.string.sandbox_title), sandboxEntrySubtitle(state), "sandbox linux bash python rootfs 沙盒 隔离") { vm.navigate(Screen.Sandbox) },
+        SearchItem("插件与模块化", "管理沙盒、酒馆、技能、记忆、翻译等模块", "plugin module addon 插件 模块 卸载 装载") { vm.navigate(Screen.Modules) },
         SearchItem(stringResource(R.string.settings_providers), stringResource(R.string.providers_count_fmt, settings.providers.size), "api provider key llm model 供应商 密钥 接口 模型") { vm.navigate(Screen.Providers) },
         SearchItem(stringResource(R.string.providers_llm_tab), stringResource(R.string.providers_llm_tab_hint), "llm openai deepseek anthropic gemini 大模型") { vm.navigate(Screen.LlmProviders) },
         SearchItem(stringResource(R.string.providers_tts_tab), stringResource(R.string.providers_tts_tab_hint), "tts voice speech audio qwen 语音 合成 朗读") { vm.navigate(Screen.TtsProviders) },
@@ -105,6 +103,12 @@ fun SettingsScreen(vm: AppViewModel, state: AppUiState) {
         SearchItem(stringResource(R.string.settings_about), "v" + BuildConfig.VERSION_NAME, "about version update 关于 版本") { vm.navigate(Screen.About) }
     ) + if (settings.rpEnabled && !settings.rpUninstalled) {
         listOf(SearchItem(stringResource(R.string.rp_library_title), "${state.rpCards.size} · ${state.rpWorldBooks.size}", "rp tavern card lorebook worldbook 酒馆 角色卡 世界书") { vm.navigate(Screen.RpLibrary) })
+    } else { emptyList() } + if (settings.moduleMemoryEnabled) {
+        listOf(SearchItem(stringResource(R.string.settings_memory_title), if (settings.agentMemoryEnabled) stringResource(R.string.settings_memory_entry_on_fmt, state.memories.size) else stringResource(R.string.settings_memory_entry_off), "memory long term 记忆 长期") { vm.navigate(Screen.Memory) })
+    } else { emptyList() } + if (settings.moduleSkillsEnabled) {
+        listOf(SearchItem(stringResource(R.string.skills_page_title), "${state.skills.count { it.enabled }} / ${state.skills.size}", "skill agent markdown 技能 插件") { vm.navigate(Screen.Skills) })
+    } else { emptyList() } + if (settings.sandboxEnabled && !settings.sandboxDeleted) {
+        listOf(SearchItem(stringResource(R.string.sandbox_title), sandboxEntrySubtitle(state), "sandbox linux bash python rootfs 沙盒 隔离") { vm.navigate(Screen.Sandbox) })
     } else emptyList()
 
     val q = searchQuery.trim()
@@ -249,27 +253,39 @@ fun SettingsScreen(vm: AppViewModel, state: AppUiState) {
                     subtitle = stringResource(R.string.settings_chat_subtitle),
                     onClick = { vm.navigate(Screen.ChatSettings) }
                 )
+                if (settings.moduleMemoryEnabled) {
+                    SettingsDivider()
+                    NavRow(
+                        title = stringResource(R.string.settings_memory_title),
+                        subtitle = if (settings.agentMemoryEnabled) {
+                            stringResource(R.string.settings_memory_entry_on_fmt, state.memories.size)
+                        } else {
+                            stringResource(R.string.settings_memory_entry_off)
+                        },
+                        onClick = { vm.navigate(Screen.Memory) }
+                    )
+                }
+                if (settings.moduleSkillsEnabled) {
+                    SettingsDivider()
+                    NavRow(
+                        title = stringResource(R.string.skills_page_title),
+                        subtitle = "${state.skills.count { it.enabled }} / ${state.skills.size}",
+                        onClick = { vm.navigate(Screen.Skills) }
+                    )
+                }
+                if (settings.sandboxEnabled && !settings.sandboxDeleted) {
+                    SettingsDivider()
+                    NavRow(
+                        title = stringResource(R.string.sandbox_title),
+                        subtitle = sandboxEntrySubtitle(state),
+                        onClick = { vm.navigate(Screen.Sandbox) }
+                    )
+                }
                 SettingsDivider()
                 NavRow(
-                    title = stringResource(R.string.settings_memory_title),
-                    subtitle = if (settings.agentMemoryEnabled) {
-                        stringResource(R.string.settings_memory_entry_on_fmt, state.memories.size)
-                    } else {
-                        stringResource(R.string.settings_memory_entry_off)
-                    },
-                    onClick = { vm.navigate(Screen.Memory) }
-                )
-                SettingsDivider()
-                NavRow(
-                    title = stringResource(R.string.skills_page_title),
-                    subtitle = "${state.skills.count { it.enabled }} / ${state.skills.size}",
-                    onClick = { vm.navigate(Screen.Skills) }
-                )
-                SettingsDivider()
-                NavRow(
-                    title = stringResource(R.string.sandbox_title),
-                    subtitle = sandboxEntrySubtitle(state),
-                    onClick = { vm.navigate(Screen.Sandbox) }
+                    title = "插件与模块化",
+                    subtitle = "装载 / 停用 / 卸载可选模块",
+                    onClick = { vm.navigate(Screen.Modules) }
                 )
                 if (settings.rpEnabled && !settings.rpUninstalled) {
                     SettingsDivider()

@@ -13,8 +13,8 @@ android {
         applicationId = "com.atomind.chat"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.1.0"
+        versionCode = 20
+        versionName = "0.2.0"
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -103,6 +103,10 @@ dependencies {
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("org.apache.commons:commons-compress:1.27.1")
     implementation("org.tukaani:xz:1.9")
+    // Official Shizuku SDK (enables real permission dialog & host adb shell execution).
+    val shizukuVersion = "13.1.5"
+    implementation("dev.rikka.shizuku:api:$shizukuVersion")
+    implementation("dev.rikka.shizuku:provider:$shizukuVersion")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

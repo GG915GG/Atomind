@@ -132,6 +132,16 @@ object ShizukuShell {
         }
     }
 
+    /** Opens the Shizuku manager app when installed so the user can start or authorize it manually. */
+    fun openShizukuApp(context: Context): Boolean = try {
+        val intent = context.packageManager.getLaunchIntentForPackage(SHIZUKU_PACKAGE) ?: return false
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+        true
+    } catch (_: Throwable) {
+        false
+    }
+
     /** Runs `sh -c <command>` on the host through Shizuku, with timeout and 32 KB per-stream cap. */
     suspend fun execute(
         context: Context,
@@ -193,10 +203,31 @@ object ShizukuShell {
 
         val outSink = LimitedSink(MAX_OUTPUT_BYTES)
         val errSink = LimitedSink(MAX_OUTPUT_BYTES)
-        val outStream: InputStream? = try { process.inputStream } catch (_: Throwable) { null }
-        val errStream: InputStream? = try { process.errorStream } catch (_: Throwable) { null }
+        var streamError: String? = null
+        val outStream: InputStream? = try {
+            process.inputStream
+        } catch (t: Throwable) {
+            streamError = "stdout stream error: ${rootMessage(t)}"
+            null
+        }
+        val errStream: InputStream? = try {
+            process.errorStream
+        } catch (t: Throwable) {
+            streamError = listOfNotNull(streamError, "stderr stream error: ${rootMessage(t)}").joinToString("; ")
+            null
+        }
+        // Close stdin immediately so commands never hang waiting for interactive input.
+        runCatching { process.outputStream?.close() }
         val outThread = startDrainer("shizuku-shell-stdout", outStream, outSink)
         val errThread = startDrainer("shizuku-shell-stderr", errStream, errSink)
+
+        // ShizukuRemoteProcess does NOT override Process.waitFor(long, TimeUnit) and instead
+        // provides waitForTimeout(long, TimeUnit). Prefer waitForTimeout when available.
+        val waitForTimeoutMethod = try {
+            process.javaClass.getMethod("waitForTimeout", java.lang.Long.TYPE, TimeUnit::class.java)
+        } catch (_: Throwable) {
+            null
+        }
 
         var finished = false
         var timedOut = false
@@ -206,7 +237,11 @@ object ShizukuShell {
             while (true) {
                 currentCoroutineContext().ensureActive()
                 val exited = try {
-                    process.waitFor(150L, TimeUnit.MILLISECONDS)
+                    if (waitForTimeoutMethod != null) {
+                        waitForTimeoutMethod.invoke(process, 200L, TimeUnit.MILLISECONDS) as? Boolean ?: false
+                    } else {
+                        process.waitFor(150L, TimeUnit.MILLISECONDS)
+                    }
                 } catch (e: InterruptedException) {
                     Thread.currentThread().interrupt()
                     waitError = "interrupted while waiting for the command"
@@ -235,7 +270,11 @@ object ShizukuShell {
         if (!finished) {
             runCatching { process.destroy() }
             val exited = try {
-                process.waitFor(1500L, TimeUnit.MILLISECONDS)
+                if (waitForTimeoutMethod != null) {
+                    waitForTimeoutMethod.invoke(process, 1500L, TimeUnit.MILLISECONDS) as? Boolean ?: false
+                } else {
+                    process.waitFor(1500L, TimeUnit.MILLISECONDS)
+                }
             } catch (_: Throwable) {
                 false
             }
@@ -274,12 +313,16 @@ object ShizukuShell {
             )
         }
         val exitCode = try { process.exitValue() } catch (_: Throwable) { -1 }
+        android.util.Log.d(
+            "AtomindShizuku",
+            "cmd=${cmd.take(80)} exit=$exitCode outLen=${stdout.length} errLen=${stderr.length} streamErr=${streamError ?: "none"} waitForTimeout=${waitForTimeoutMethod != null}"
+        )
         Result(
             ok = exitCode == 0,
             exitCode = exitCode,
             stdout = stdout,
             stderr = stderr,
-            error = null
+            error = streamError
         )
     }
 

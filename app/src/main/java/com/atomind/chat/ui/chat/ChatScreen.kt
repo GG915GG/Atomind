@@ -58,6 +58,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -785,6 +787,16 @@ fun ChatScreen(vm: AppViewModel, state: AppUiState) {
                                         ),
                                         verticalArrangement = Arrangement.spacedBy(20.dp)
                                     ) {
+                                        if (compaction != null && bannerAnchorId == null) {
+                                            item(key = "compaction-banner-top") {
+                                                CompactedBanner(
+                                                    count = compaction.covered,
+                                                    tokens = compaction.tokensBefore,
+                                                    tokensAfter = compaction.tokensAfter,
+                                                    onClick = { showSummary = true }
+                                                )
+                                            }
+                                        }
                                         items(messages, key = { it.id }, contentType = { it.role }) { message ->
                                             if (compaction != null && bannerAnchorId == message.id) {
                                                 CompactedBanner(
@@ -1377,10 +1389,12 @@ fun ChatScreen(vm: AppViewModel, state: AppUiState) {
                             closeDrawer()
                         },
                         onCloseDrawer = { closeDrawer() },
-                        onTranslate = {
-                            closeDrawer()
-                            vm.navigate(com.atomind.chat.vm.Screen.Translate)
-                        },
+                        onTranslate = if (state.settings.moduleTranslateEnabled) {
+                            {
+                                closeDrawer()
+                                vm.navigate(com.atomind.chat.vm.Screen.Translate)
+                            }
+                        } else null,
                         onRpLibrary = if (state.settings.rpEnabled && !state.settings.rpUninstalled) {
                             {
                                 closeDrawer()
@@ -1428,10 +1442,12 @@ fun ChatScreen(vm: AppViewModel, state: AppUiState) {
                             showOptions = true
                             closeDrawer()
                         },
-                        onTranslate = {
-                            closeDrawer()
-                            vm.navigate(com.atomind.chat.vm.Screen.Translate)
-                        },
+                        onTranslate = if (state.settings.moduleTranslateEnabled) {
+                            {
+                                closeDrawer()
+                                vm.navigate(com.atomind.chat.vm.Screen.Translate)
+                            }
+                        } else null,
                         onRpLibrary = if (state.settings.rpEnabled && !state.settings.rpUninstalled) {
                             {
                                 closeDrawer()
@@ -1456,7 +1472,16 @@ fun ChatScreen(vm: AppViewModel, state: AppUiState) {
 
     // --- dialogs & sheets ---
     if (showSummary) {
-        val summary = state.conversation?.compaction?.summary.orEmpty()
+        val comp = state.conversation?.compaction
+        val summary = comp?.summary.orEmpty()
+        val metaLine = buildList {
+            if (comp != null && comp.covered > 0) add("已折叠 ${comp.covered} 条消息")
+            if (comp != null && comp.tokensBefore > 0 && comp.tokensAfter > 0) {
+                add("${comp.tokensBefore} → ${comp.tokensAfter} tokens")
+            } else if (comp != null && comp.tokensBefore > 0) {
+                add("${comp.tokensBefore} tokens")
+            }
+        }.joinToString(" · ")
         AlertDialog(
             onDismissRequest = { showSummary = false },
             containerColor = palette.sheetBackground,
@@ -1465,10 +1490,32 @@ fun ChatScreen(vm: AppViewModel, state: AppUiState) {
             shape = SquircleShape(AtomindDimens.sheetRadius),
             title = { Text(stringResource(R.string.context_summary_title)) },
             text = {
-                Text(
-                    text = summary.ifBlank { stringResource(R.string.context_summary_empty) },
-                    style = MaterialTheme.typography.bodySmall
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (metaLine.isNotBlank()) {
+                        Text(
+                            text = metaLine,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.accent
+                        )
+                    }
+                    Text(
+                        text = summary.ifBlank { stringResource(R.string.context_summary_empty) },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                }
+            },
+            dismissButton = {
+                if (summary.isNotBlank()) {
+                    TextButton(onClick = { vm.copyToClipboard(summary) }) {
+                        Text("复制摘要", color = palette.textSecondary)
+                    }
+                }
             },
             confirmButton = {
                 TextButton(onClick = { showSummary = false }) { Text(stringResource(R.string.action_close), color = palette.accent) }

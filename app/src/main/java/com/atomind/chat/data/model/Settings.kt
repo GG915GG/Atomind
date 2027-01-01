@@ -177,5 +177,9 @@ data class AppSettings(
     /** Optional symbolic Shizuku host-shell tool support (off by default). */
     val shizukuShellEnabled: Boolean = false,
     /** Shell command permission level: "off" (disabled), "auto" (aux model reviews risk), "full" (allow all). */
-    val shellPermissionMode: String = "full"
+    val shellPermissionMode: String = "full",
+    /** Modular plugin switches (core stays lean; heavy features can be mounted/unmounted anytime). */
+    val moduleTranslateEnabled: Boolean = true,
+    val moduleSkillsEnabled: Boolean = true,
+    val moduleMemoryEnabled: Boolean = true
 )

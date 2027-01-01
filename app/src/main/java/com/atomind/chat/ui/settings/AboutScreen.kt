@@ -62,6 +62,12 @@ fun AboutScreen(vm: AppViewModel, state: AppUiState) {
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textSecondary
                 )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "Created by 915GG, Built by Gemini and DeepSeek",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = palette.textTertiary
+                )
             }
 
             SettingsCard {

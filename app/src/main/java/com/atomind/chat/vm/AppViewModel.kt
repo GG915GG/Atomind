@@ -521,6 +521,11 @@ Do not invent facts. Keep the user's language. Output only the summary."""
                 true
             }
 
+            Screen.Modules -> {
+                _state.update { it.copy(screen = Screen.Settings) }
+                true
+            }
+
             Screen.Translate -> {
                 _state.update { it.copy(screen = Screen.Chat) }
                 true
@@ -626,6 +631,9 @@ Do not invent facts. Keep the user's language. Output only the summary."""
                 ?: usable.firstOrNull()
         }
         val now = System.currentTimeMillis()
+        // Inherit webSearch from the currently open conversation (if any), falling back to the
+        // persisted lastWebSearchEnabled flag so switching sessions or restarting preserves it.
+        val inheritWebSearch = st.conversation?.webSearch ?: st.settings.lastWebSearchEnabled
         val conv = Conversation(
             id = UUID.randomUUID().toString(),
             title = "",
@@ -636,7 +644,7 @@ Do not invent facts. Keep the user's language. Output only the summary."""
             systemPrompt = "",
             systemPromptEnabled = true,
             effortId = chooseEffort(st.settings.activeEffortId.ifBlank { null }, model),
-            webSearch = st.settings.lastWebSearchEnabled,
+            webSearch = inheritWebSearch,
             mode = "chat",
             toolsEnabled = false,
             messages = emptyList()
@@ -646,7 +654,7 @@ Do not invent facts. Keep the user's language. Output only the summary."""
         lastChatConversationId = conv.id
         if (!st.settings.incognito) {
             conversationStore.save(conv)
-            saveSettings { it.copy(lastConversationId = conv.id) }
+            saveSettings { it.copy(lastConversationId = conv.id, lastWebSearchEnabled = inheritWebSearch) }
             pruneUntitled(keepId = conv.id)
             reloadSummaries()
         }
@@ -1755,6 +1763,18 @@ Do not invent facts. Keep the user's language. Output only the summary."""
         saveSettings { it.copy(agentMemoryEnabled = enabled) }
     }
 
+    fun setModuleSkillsEnabled(enabled: Boolean) {
+        saveSettings { it.copy(moduleSkillsEnabled = enabled) }
+    }
+
+    fun setModuleMemoryEnabled(enabled: Boolean) {
+        saveSettings { it.copy(moduleMemoryEnabled = enabled, agentMemoryEnabled = enabled) }
+    }
+
+    fun setModuleTranslateEnabled(enabled: Boolean) {
+        saveSettings { it.copy(moduleTranslateEnabled = enabled) }
+    }
+
     fun deleteMemory(id: String) {
         val result = memoryStore.delete(id)
         if (result.ok) {
@@ -1802,7 +1822,37 @@ Do not invent facts. Keep the user's language. Output only the summary."""
     fun setShizukuShellEnabled(enabled: Boolean) {
         saveSettings { it.copy(shizukuShellEnabled = enabled) }
         if (enabled) {
-            ShizukuShell.requestPermissionIfAvailable()
+            requestShizukuPermission()
+        }
+    }
+
+    /** Actively probes Shizuku and requests authorization (or guides the user to open Shizuku). */
+    fun requestShizukuPermission() {
+        val app = getApplication<Application>()
+        val st = ShizukuShell.status(app)
+        when (st) {
+            ShizukuShell.Status.READY -> toast("Shizuku 已授权，可直接使用")
+            ShizukuShell.Status.PERMISSION_REQUIRED -> {
+                val dispatched = ShizukuShell.requestPermissionIfAvailable()
+                if (dispatched) {
+                    toast("已发起 Shizuku 授权请求，请在弹窗中点击允许")
+                } else {
+                    val opened = ShizukuShell.openShizukuApp(app)
+                    toast(if (opened) "已打开 Shizuku，请在应用内为 Atomind 授权" else "无法发起 Shizuku 授权，请手动打开 Shizuku 授权")
+                }
+            }
+            ShizukuShell.Status.SERVICE_NOT_RUNNING -> {
+                val opened = ShizukuShell.openShizukuApp(app)
+                toast(if (opened) "Shizuku 服务未启动，已为你打开 Shizuku" else "Shizuku 服务未启动，请先启动 Shizuku")
+            }
+            ShizukuShell.Status.NOT_INSTALLED -> toast("未检测到 Shizuku，请先安装 Shizuku 应用")
+            ShizukuShell.Status.UNAVAILABLE -> {
+                val opened = ShizukuShell.openShizukuApp(app)
+                toast(
+                    if (opened) "当前 APK 未内置 Shizuku SDK，已打开 Shizuku（需集成 SDK 才能自动弹窗授权）"
+                    else "当前 APK 未内置 Shizuku SDK，暂不支持直接弹窗授权"
+                )
+            }
         }
     }
 
@@ -3688,7 +3738,7 @@ Do not invent facts. Keep the user's language. Output only the summary."""
         // DSH-style incremental skill catalog update: pin the snapshot on first turn,
         // and if skills change mid-session, append only a tail <system-reminder> block
         // to the latest USER turn so the earlier KV-cache prefix stays intact.
-        val liveSkillCatalog = SkillTool.catalogPrompt(skillStore.list())
+        val liveSkillCatalog = if (settings.moduleSkillsEnabled) SkillTool.catalogPrompt(skillStore.list()) else ""
         val pinnedSkillCatalog = conversation.skillCatalogSnapshot
         if (pinnedSkillCatalog == null && liveSkillCatalog.isNotBlank()) {
             val updatedConv = conversation.copy(skillCatalogSnapshot = liveSkillCatalog)
@@ -3704,10 +3754,12 @@ Do not invent facts. Keep the user's language. Output only the summary."""
             val lastUserIdx = turns.indexOfLast { it.role == Role.USER }
             if (lastUserIdx >= 0) {
                 val target = turns[lastUserIdx]
-                val block = if (liveSkillCatalog.isBlank()) {
-                    "\n\n<system-reminder>\n当前可用技能列表已清空，请忽略先前的 skill 目录。\n</system-reminder>"
+                val block = if (!settings.moduleSkillsEnabled) {
+                    "\n\n<system-reminder>\nThe Skills module is now disabled. Ignore every earlier <available_skills> list in this session and do not call the `skill` tool until re-enabled.\n</system-reminder>"
+                } else if (liveSkillCatalog.isBlank()) {
+                    "\n\n<system-reminder>\nThe available skill catalog changed and is now empty. Ignore every earlier <available_skills> list in this session.\n</system-reminder>"
                 } else {
-                    "\n\n<system-reminder>\n可用技能目录已更新（覆盖先前快照）：\n$liveSkillCatalog\n</system-reminder>"
+                    "\n\n<system-reminder>\nThe available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:\n\n$liveSkillCatalog\n</system-reminder>"
                 }
                 turns = turns.toMutableList().also { it[lastUserIdx] = target.copy(text = target.text + block) }
             }
@@ -3779,8 +3831,43 @@ Do not invent facts. Keep the user's language. Output only the summary."""
         val searchReady = conversation.webSearch &&
             (searchRoute == "bing_free" || searchRoute == "searxng" || searchRoute == "custom" || (searchRoute == "deepseek" && searchTarget != null) || settings.searchApiKey.isNotBlank())
         val hasContextIndex = ContextIndex.hasIndex(getApplication<Application>().filesDir, conversation.id)
-        val memoryEnabled = settings.agentMemoryEnabled && !settings.incognito
+        val memoryEnabled = settings.moduleMemoryEnabled && settings.agentMemoryEnabled && !settings.incognito
         val isRpConversation = !conversation.rpCardId.isNullOrBlank()
+        // DSH-style incremental tool/module state update: freeze the baseline snapshot on
+        // first turn and, when any module/tool toggle changes mid-session, append only a
+        // structured <system-reminder> block to the latest USER turn so the KV-cache prefix
+        // and leading tools[] stay 100% stable.
+        val sandboxActive = settings.sandboxEnabled && !settings.sandboxDeleted && !isRpConversation
+        val currentToolStateSummary = buildString {
+            appendLine("- web_search: ${if (conversation.webSearch) "enabled" else "disabled"} | route=${searchRoute} (${DeepSeekSearch.routeCapabilitySummary(searchRoute)})")
+            appendLine("- linux_sandbox: ${when {
+                isRpConversation -> "disabled (RP session)"
+                settings.sandboxDeleted -> "uninstalled (rootfs deleted)"
+                settings.sandboxEnabled -> "enabled"
+                else -> "disabled"
+            }}")
+            appendLine("- shell_permission_mode: ${settings.shellPermissionMode}")
+            appendLine("- shizuku_shell: ${if (settings.shizukuShellEnabled && !isRpConversation) "enabled" else "disabled"}")
+            appendLine("- skills_module: ${if (settings.moduleSkillsEnabled) "enabled" else "disabled"}")
+            append("- memory_module: ${if (memoryEnabled) "enabled" else "disabled"}")
+        }
+        val pinnedToolState = conversation.toolStateSnapshot
+        if (pinnedToolState == null) {
+            val updatedConv = (_state.value.conversation ?: conversation).copy(toolStateSnapshot = currentToolStateSummary)
+            if (!settings.incognito) conversationStore.save(updatedConv)
+            _state.update { s -> if (s.conversation?.id == updatedConv.id) s.copy(conversation = updatedConv) else s }
+        } else if (pinnedToolState != currentToolStateSummary) {
+            val updatedConv = (_state.value.conversation ?: conversation).copy(toolStateSnapshot = currentToolStateSummary)
+            if (!settings.incognito) conversationStore.save(updatedConv)
+            _state.update { s -> if (s.conversation?.id == updatedConv.id) s.copy(conversation = updatedConv) else s }
+            val lastUserIdx = turns.indexOfLast { it.role == Role.USER }
+            if (lastUserIdx >= 0) {
+                val target = turns[lastUserIdx]
+                val reminder = "\n\n<system-reminder>\n工具状态已更新（此列表为当前完整状态，请以最新状态为准调用工具）：\n$currentToolStateSummary\n</system-reminder>"
+                turns = turns.toMutableList().also { it[lastUserIdx] = target.copy(text = target.text + reminder) }
+            }
+        }
+        val toolStateRequest = request.copy(turns = if (!nativeSystemImages && systemImages.isNotEmpty()) requestTurns.take(1) + turns else turns)
         val toolSpecs = buildList {
             // Keep core tool definitions in a fixed order across turns so toggling web_search
             // or triggering compaction never mutates the leading KV-cache prefix.
@@ -3807,7 +3894,7 @@ Do not invent facts. Keep the user's language. Output only the summary."""
                 _state.value.settings.qwenTtsEmotion == "auto"
             ) add(VOICE_EMO_SPEC)
         }
-        var baseRequest = request.copy(tools = toolSpecs)
+        var baseRequest = toolStateRequest.copy(tools = toolSpecs)
         val oriQuestion = turns.lastOrNull { it.role == Role.USER }?.text?.take(128)
 
         genJob = viewModelScope.launch {

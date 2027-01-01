@@ -144,7 +144,9 @@ data class Conversation(
     /** Frozen SKILL.md catalog snapshot already sent in this conversation prefix (for DSH-style KV-cache-safe incremental injection). */
     val skillCatalogSnapshot: String? = null,
     /** Frozen search route/capability snapshot pinned at conversation start so switching search engines never breaks KV cache. */
-    val searchRouteSnapshot: String? = null
+    val searchRouteSnapshot: String? = null,
+    /** Frozen tool-state summary pinned/compared across turns so tool changes inject a tail <system-reminder>. */
+    val toolStateSnapshot: String? = null
 )
 
 /** A structured summary of the conversation prefix that no longer travels verbatim. */

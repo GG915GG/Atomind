@@ -3,6 +3,7 @@ package com.atomind.chat.ui.settings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -244,7 +245,8 @@ fun SandboxScreen(vm: AppViewModel, state: AppUiState) {
                     onCheckedChange = { vm.setSandboxIsolateSessions(it) }
                 )
                 SettingsDivider()
-                val shizukuStatus = remember(settings.shizukuShellEnabled) {
+                var shizukuRefreshKey by remember { mutableStateOf(0) }
+                val shizukuStatus = remember(settings.shizukuShellEnabled, shizukuRefreshKey) {
                     com.atomind.chat.data.sandbox.ShizukuShell.status(context)
                 }
                 SwitchRow(
@@ -253,6 +255,31 @@ fun SandboxScreen(vm: AppViewModel, state: AppUiState) {
                     checked = settings.shizukuShellEnabled,
                     onCheckedChange = { vm.setShizukuShellEnabled(it) }
                 )
+                if (settings.shizukuShellEnabled) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp)
+                            .padding(bottom = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        SecondaryButton(
+                            text = if (shizukuStatus == com.atomind.chat.data.sandbox.ShizukuShell.Status.READY) "已授权（重新检测）" else "申请 Shizuku 权限",
+                            onClick = {
+                                vm.requestShizukuPermission()
+                                shizukuRefreshKey++
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        if (com.atomind.chat.data.sandbox.ShizukuShell.isPackageInstalled(context)) {
+                            SecondaryButton(
+                                text = "打开 Shizuku",
+                                onClick = { com.atomind.chat.data.sandbox.ShizukuShell.openShizukuApp(context) },
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
             }
 
             if (!settings.sandboxEnabled) {
